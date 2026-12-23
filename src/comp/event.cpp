@@ -55,7 +55,7 @@ auto event_base::register_awaiter(awaiter_base* waiter) noexcept -> bool
             return false;
         }
         waiter->m_next = static_cast<awaiter_base*>(old_value);
-    } while (!m_state.compare_exchange_weak(old_value, waiter, std::memory_order_acquire));
+    } while (!m_state.compare_exchange_weak(old_value, waiter, std::memory_order_acq_rel));
 
     // waiter->m_ctx.register_wait();
     return true;
